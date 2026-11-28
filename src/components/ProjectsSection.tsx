@@ -198,7 +198,7 @@ const ProjectsSection = () => {
         scrollTrigger: {
           trigger: container,
           pin: true,
-          start: "center center",
+          start: "top 18%",
           end: () => `+=${Math.max(getScrollDistance(), 300)}`,
           scrub: true,
           invalidateOnRefresh: true,

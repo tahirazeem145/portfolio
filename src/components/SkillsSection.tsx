@@ -65,36 +65,6 @@ const SkillsSection = () => {
         }
       );
     });
-    // Scroll-driven parallax between skill columns
-    gsap.fromTo(
-      ".skills-parallax-left",
-      { y: 20 },
-      {
-        y: -20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      }
-    );
-
-    gsap.fromTo(
-      ".skills-parallax-right",
-      { y: -18 },
-      {
-        y: 18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      }
-    );
   }, { scope: sectionRef });
 
   const programming = ["Java", "HTML", "CSS", "JavaScript"];
