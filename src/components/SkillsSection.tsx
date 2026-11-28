@@ -65,18 +65,7 @@ const SkillsSection = () => {
         }
       );
     });
-    // Scroll-driven parallax between background glow and skill columns
-    gsap.to(".skills-parallax-bg", {
-      y: -85,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.8,
-      },
-    });
-
+    // Scroll-driven parallax between skill columns
     gsap.fromTo(
       ".skills-parallax-left",
       { y: 20 },
@@ -122,10 +111,9 @@ const SkillsSection = () => {
   ];
 
   return (
-    <section id="skills" ref={sectionRef} className="py-24 min-h-screen relative z-10 overflow-hidden">
-      <div className="skills-parallax-bg absolute top-16 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section id="skills" ref={sectionRef} className="py-14 md:py-24 md:min-h-screen relative z-10 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6">
-        <div className="skill-heading mb-16">
+        <div className="skill-heading mb-8 md:mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
             My <span className="gradient-text">Skills</span>
           </h2>
@@ -134,7 +122,7 @@ const SkillsSection = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid lg:grid-cols-2 gap-10 md:gap-16">
           {/* Left Column: Progress Bars */}
           <div ref={barsRef} className="skills-parallax-left space-y-12">
             <div>

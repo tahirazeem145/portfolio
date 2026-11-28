@@ -6,8 +6,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 import { TextParticle } from "@/components/ui/text-particle";
-
 // Register ScrollTrigger safely for React
+
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -327,7 +327,7 @@ export function CinematicFooter() {
         ref={wrapperRef}
         className="relative w-full z-30 bg-[#050505]"
       >
-        <footer id="contact" className="relative flex flex-col justify-between overflow-hidden bg-[#050505] text-white cinematic-footer-wrapper border-t border-white/5 pt-24 pb-8 min-h-[70vh]">
+        <footer id="contact" className="relative flex flex-col justify-between overflow-hidden bg-[#050505] text-white cinematic-footer-wrapper border-t border-white/5 pt-14 md:pt-24 pb-6 md:pb-8 md:min-h-[70vh]">
           
           {/* Ambient Light & Grid Background */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />
@@ -355,10 +355,10 @@ export function CinematicFooter() {
           </div>
 
           {/* 2. Main Center Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-20 w-full max-w-5xl mx-auto">
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-12 md:mt-20 w-full max-w-5xl mx-auto">
             
             {/* Scrollytelling Section */}
-            <div ref={storyRef} className="max-w-3xl text-center space-y-6 mb-20 px-4">
+            <div ref={storyRef} className="max-w-3xl text-center space-y-6 mb-10 md:mb-20 px-4">
               <p className="text-lg md:text-2xl text-gray-400 font-light leading-relaxed tracking-wide">
                 "Every great project begins with a simple idea."
               </p>
@@ -409,7 +409,7 @@ export function CinematicFooter() {
           </div>
 
           {/* 3. Bottom Bar / Credits */}
-          <div className="relative z-20 w-full mt-24 pb-12 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-6">
+          <div className="relative z-20 w-full mt-12 md:mt-24 pb-8 md:pb-12 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-6">
             
             {/* Copyright */}
             <div className="flex-1 flex justify-center md:justify-start text-gray-400 text-[10px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">

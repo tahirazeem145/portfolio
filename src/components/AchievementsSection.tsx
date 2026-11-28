@@ -61,10 +61,10 @@ const AchievementsSection = () => {
   }, { scope: sectionRef });
 
   return (
-    <section id="achievements" ref={sectionRef} className="py-24 relative z-10 overflow-hidden">
+    <section id="achievements" ref={sectionRef} className="py-14 md:py-24 relative z-10 overflow-hidden">
       <div className="ach-parallax-bg absolute -top-10 left-1/3 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6">
-        <div className="ach-heading mb-16">
+        <div className="ach-heading mb-8 md:mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
             <span className="gradient-text">Achievements</span>
           </h2>

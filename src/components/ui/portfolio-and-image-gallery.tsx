@@ -115,6 +115,7 @@ export const RadialScrollGallery = forwardRef<
     const circleDiameter  = currentRadius * 2;
     const maskPercent     = useResponsiveValue(30, 10); // Fade only bottom 10% on mobile, 30% on desktop
     const currentScrub    = useResponsiveValue(0.5, 0.2); // Buttery smooth, responsive rotation synced with Lenis
+    const currentDuration = useResponsiveValue(scrollDuration, Math.round(scrollDuration * 0.55)); // Shorter pin distance on mobile
 
     const { visibleDecimal, hiddenDecimal } = useMemo(() => {
       const clamped = Math.max(10, Math.min(100, visiblePercentage));
@@ -195,7 +196,7 @@ export const RadialScrollGallery = forwardRef<
               trigger: pinRef.current,
               pin: true,
               start: startTrigger,
-              end: `+=${scrollDuration}`,
+              end: `+=${currentDuration}`,
               scrub: currentScrub,
               invalidateOnRefresh: true,
               fastScrollEnd: true,
@@ -234,7 +235,7 @@ export const RadialScrollGallery = forwardRef<
       },
       {
         scope: pinRef,
-        dependencies: [isMounted, scrollDuration, currentRadius, startTrigger, childrenCount, currentScrub],
+        dependencies: [isMounted, currentDuration, currentRadius, startTrigger, childrenCount, currentScrub],
       }
     );
 

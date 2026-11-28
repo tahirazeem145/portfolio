@@ -76,10 +76,10 @@ const ExperienceSection = () => {
   ];
 
   return (
-    <section id="experience" ref={sectionRef} className="py-24 relative z-10 overflow-hidden">
+    <section id="experience" ref={sectionRef} className="py-14 md:py-24 relative z-10 overflow-hidden">
       <div className="exp-parallax-bg absolute top-10 -left-16 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6">
-        <div className="exp-heading mb-16">
+        <div className="exp-heading mb-8 md:mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
             Professional <span className="gradient-text">Journey</span>
           </h2>

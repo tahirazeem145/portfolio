@@ -197,7 +197,7 @@ const ProjectsSection = () => {
       {/* Section header */}
       <div
         ref={headingRef}
-        className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6 pt-24 pb-8"
+        className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6 pt-14 pb-2 md:pt-24 md:pb-8"
       >
         <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
           My <span className="gradient-text">Projects</span>
@@ -211,7 +211,7 @@ const ProjectsSection = () => {
       </div>
 
       <RadialScrollGallery
-        className="!min-h-[80vh]"
+        className="md:!min-h-[80vh]"
         baseRadius={480}
         mobileRadius={220}
         visiblePercentage={50}
