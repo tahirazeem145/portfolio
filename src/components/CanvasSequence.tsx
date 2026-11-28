@@ -142,6 +142,17 @@ const CanvasSequence = () => {
         },
       });
 
+      tl.to(
+        ".hero-overlay-parallax",
+        {
+          yPercent: -25,
+          opacity: 0,
+          ease: "none",
+          duration: 0.3,
+        },
+        0
+      );
+
       tl.to(playhead, {
         frame: FRAME_COUNT - 1,
         ease: "none",
@@ -190,7 +201,7 @@ const CanvasSequence = () => {
       />
 
       {/* Optional: Overlay Text/UI that could fade in during scroll */}
-      <div className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center z-10 text-white">
+      <div className="hero-overlay-parallax absolute inset-0 pointer-events-none flex flex-col justify-center items-center z-10 text-white">
         <h1 className="text-3xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter mix-blend-difference opacity-50 text-center px-4">
           TAHIR AZEEM
         </h1>

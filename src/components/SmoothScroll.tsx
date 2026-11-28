@@ -10,12 +10,13 @@ const SmoothScroll = () => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Initialize Lenis globally with autoRaf and smooth easing defaults
+    // Initialize Lenis globally with luxury exponential-out inertia
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.065,
+      duration: 1.35,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
       infinite: false,
       autoResize: true,
@@ -23,6 +24,7 @@ const SmoothScroll = () => {
 
     // Synchronize Lenis scroll events with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.lagSmoothing(0);
 
     // Route #section anchor clicks through lenis.scrollTo()
     const handleAnchorClick = (event: MouseEvent) => {
