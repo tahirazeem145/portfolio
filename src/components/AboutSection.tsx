@@ -49,6 +49,47 @@ const AboutSection = () => {
         },
       }
     );
+    // Scroll-driven parallax: background glow & columns move at different speeds
+    gsap.to(".about-parallax-bg", {
+      y: -80,
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.8,
+      },
+    });
+
+    gsap.fromTo(
+      ".about-parallax-left",
+      { y: 24 },
+      {
+        y: -24,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      }
+    );
+
+    gsap.fromTo(
+      ".about-parallax-right",
+      { y: -20 },
+      {
+        y: 20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      }
+    );
   }, { scope: sectionRef });
 
   const quickInfo = [
@@ -62,6 +103,7 @@ const AboutSection = () => {
 
   return (
     <section id="about" ref={sectionRef} className="py-24 min-h-screen flex items-center relative overflow-hidden">
+      <div className="about-parallax-bg absolute -top-20 right-10 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full relative z-10 md:pl-20">
         <div ref={headingRef} className="mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
@@ -73,7 +115,8 @@ const AboutSection = () => {
         </div>
 
         <div ref={contentRef} className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="about-item glass shimmer-card p-8 md:p-12 rounded-3xl relative overflow-hidden group">
+          <div className="about-parallax-left">
+            <div className="about-item glass shimmer-card p-8 md:p-12 rounded-3xl relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-light relative z-10">
               Hey! I'm <span className="text-white font-semibold">Tahir Azeem</span>, an aspiring <span className="text-white font-semibold">Software Engineer</span> and <span className="text-blue-400 font-semibold">Co-founder of BOCT</span>. Currently pursuing my engineering degree at JJCET, Trichy. 
@@ -82,9 +125,10 @@ const AboutSection = () => {
               <br /><br />
               <span className="text-white italic">I don't just follow tutorials — I innovate and solve real problems through code.</span>
             </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="about-parallax-right grid grid-cols-1 sm:grid-cols-2 gap-4">
             {quickInfo.map((info, idx) => (
               <div 
                 key={idx} 

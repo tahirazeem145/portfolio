@@ -46,6 +46,17 @@ const ExperienceSection = () => {
         },
       }
     );
+    // Scroll-driven parallax for background glow & foreground cards
+    gsap.to(".exp-parallax-bg", {
+      y: -90,
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.8,
+      },
+    });
   }, { scope: sectionRef });
 
   const experiences = [
@@ -66,6 +77,7 @@ const ExperienceSection = () => {
 
   return (
     <section id="experience" ref={sectionRef} className="py-24 relative z-10 overflow-hidden">
+      <div className="exp-parallax-bg absolute top-10 -left-16 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6">
         <div className="exp-heading mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">

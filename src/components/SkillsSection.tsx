@@ -65,6 +65,47 @@ const SkillsSection = () => {
         }
       );
     });
+    // Scroll-driven parallax between background glow and skill columns
+    gsap.to(".skills-parallax-bg", {
+      y: -85,
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.8,
+      },
+    });
+
+    gsap.fromTo(
+      ".skills-parallax-left",
+      { y: 20 },
+      {
+        y: -20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      }
+    );
+
+    gsap.fromTo(
+      ".skills-parallax-right",
+      { y: -18 },
+      {
+        y: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      }
+    );
   }, { scope: sectionRef });
 
   const programming = ["Java", "HTML", "CSS", "JavaScript"];
@@ -82,6 +123,7 @@ const SkillsSection = () => {
 
   return (
     <section id="skills" ref={sectionRef} className="py-24 min-h-screen relative z-10 overflow-hidden">
+      <div className="skills-parallax-bg absolute top-16 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full md:pl-20 md:pr-6">
         <div className="skill-heading mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
@@ -94,7 +136,7 @@ const SkillsSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Column: Progress Bars */}
-          <div ref={barsRef} className="space-y-12">
+          <div ref={barsRef} className="skills-parallax-left space-y-12">
             <div>
               <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
                 <span className="w-8 h-[2px] bg-blue-500"></span> AI & Development Tools
@@ -119,7 +161,7 @@ const SkillsSection = () => {
           </div>
 
           {/* Right Column: Pill Badges */}
-          <div className="space-y-12">
+          <div className="skills-parallax-right space-y-12">
             <div>
               <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
                 <span className="w-8 h-[2px] bg-purple-500"></span> Programming Languages
