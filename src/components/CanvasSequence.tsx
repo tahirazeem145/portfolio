@@ -113,7 +113,7 @@ const CanvasSequence = () => {
         if (!canvas || !context) return;
         const { width, height } = canvas.getBoundingClientRect();
         if (width === 0 || height === 0) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
 

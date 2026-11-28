@@ -31,9 +31,9 @@ const SmoothScroll = () => {
       smoothWheel: true,
       syncTouch: true,
       syncTouchLerp: 0.04,
-      touchInertiaExponent: 1.7,
+      touchInertiaExponent: 2.2,
       wheelMultiplier: 0.5,
-      touchMultiplier: 0.75,
+      touchMultiplier: 0.55,
       infinite: false,
       autoResize: true,
     });
