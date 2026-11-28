@@ -24,16 +24,15 @@ const SmoothScroll = () => {
       lenisRef.current = null;
     }
 
-    // Initialize Lenis globally with momentum inertia on desktop wheel & mobile touch
+    // Initialize Lenis globally using virajrpm.netlify.app's lerp (0.08) + 1.5x wheel velocity physics
     const lenis = new Lenis({
       autoRaf: false,
-      duration: 1.35,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.08,
       smoothWheel: true,
       syncTouch: true,
-      syncTouchLerp: 0.055,
+      syncTouchLerp: 0.08,
       touchInertiaExponent: 2.3,
-      wheelMultiplier: 1.0,
+      wheelMultiplier: 1.5,
       touchMultiplier: 1.6,
       infinite: false,
       autoResize: true,
@@ -88,31 +87,31 @@ const SmoothScroll = () => {
       lenis.resize();
     }, 3200);
 
-      const cleanup = () => {
-        clearTimeout(timeoutId1);
-        clearTimeout(timeoutId2);
-        document.removeEventListener("click", handleAnchorClick);
-        ScrollTrigger.removeEventListener("refresh", handleRefresh);
-        gsap.ticker.remove(updateLenis);
-        if (lenisRef.current) {
-          lenisRef.current.destroy();
-          lenisRef.current = null;
-        }
-      };
+    const cleanup = () => {
+      clearTimeout(timeoutId1);
+      clearTimeout(timeoutId2);
+      document.removeEventListener("click", handleAnchorClick);
+      ScrollTrigger.removeEventListener("refresh", handleRefresh);
+      gsap.ticker.remove(updateLenis);
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
+    };
 
-      // Tear down Lenis immediately if user enables reduced motion
-      const handleMotionChange = (e: MediaQueryListEvent) => {
-        if (e.matches) {
-          cleanup();
-        }
-      };
-      motionQuery.addEventListener("change", handleMotionChange);
-
-      return () => {
-        motionQuery.removeEventListener("change", handleMotionChange);
+    // Tear down Lenis immediately if user enables reduced motion
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
         cleanup();
-      };
-    }, []);
+      }
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    return () => {
+      motionQuery.removeEventListener("change", handleMotionChange);
+      cleanup();
+    };
+  }, []);
 
   return null;
 };
