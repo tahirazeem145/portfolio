@@ -9,13 +9,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const SmoothScroll = () => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Initialize Lenis globally with luxury exponential-out inertia
+    // Initialize Lenis globally with luxury inertia on both desktop wheel and mobile touch
     const lenis = new Lenis({
       autoRaf: true,
       duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: true,
+      syncTouchLerp: 0.075,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
       infinite: false,
