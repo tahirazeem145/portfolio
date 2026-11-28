@@ -27,10 +27,10 @@ const SmoothScroll = () => {
     // Initialize Lenis: smooth lerp on desktop wheel, native compositor touch scroll on mobile (no touch-thread pauses)
     const lenis = new Lenis({
       autoRaf: false,
-      lerp: 0.04,
+      lerp: 0.08,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.5,
+      wheelMultiplier: 1.0,
       infinite: false,
       autoResize: true,
     });
