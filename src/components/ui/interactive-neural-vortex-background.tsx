@@ -7,10 +7,10 @@ interface InteractiveNeuralVortexProps {
   opacity?: number;
 }
 
-const InteractiveNeuralVortex = ({ 
-  position = "fixed", 
+const InteractiveNeuralVortex = ({
+  position = "fixed",
   className,
-  opacity = 0.9 
+  opacity = 1
 }: InteractiveNeuralVortexProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 });
@@ -73,10 +73,10 @@ const InteractiveNeuralVortex = ({
         float t = .001 * u_time;
         vec3 color = vec3(0.);
         float noise = neuro_shape(uv, t, p);
-        noise = 1.2 * pow(noise, 3.);
+        noise = 1.55 * pow(noise, 2.7);
         noise += pow(noise, 10.);
-        noise = max(.0, noise - .5);
-        noise *= (1. - length(vUv - .5));
+        noise = max(.0, noise - .42);
+        noise *= (1. - 0.65 * length(vUv - .5));
         color = vec3(0.03, 0.05, 0.16);
         color = mix(color, vec3(0.05, 0.55, 0.85), 0.32 + 0.16 * sin(2.0 * u_scroll_progress + 1.2));
         color += vec3(0.25, 0.12, 0.6) * sin(2.0 * u_scroll_progress + 1.5);
@@ -127,7 +127,7 @@ const InteractiveNeuralVortex = ({
       const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
       const width = position === "fixed" ? window.innerWidth : canvasEl.parentElement?.clientWidth || window.innerWidth;
       const height = position === "fixed" ? window.innerHeight : canvasEl.parentElement?.clientHeight || window.innerHeight;
-      
+
       canvasEl.width = Math.round(width * dpr);
       canvasEl.height = Math.round(height * dpr);
       gl.viewport(0, 0, canvasEl.width, canvasEl.height);
