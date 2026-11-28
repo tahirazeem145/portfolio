@@ -161,6 +161,8 @@ function ProjectCard({
 // ─── Section ──────────────────────────────────────────────────────────────────
 const ProjectsSection = () => {
   const headingRef = useRef<HTMLDivElement>(null);
+  const mobilePinRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
 
   // Refresh ScrollTrigger after full page layout settles so positions are accurate
   useEffect(() => {
@@ -189,6 +191,32 @@ const ProjectsSection = () => {
         },
       }
     );
+
+    const mm = gsap.matchMedia();
+    mm.add("(max-width: 767px)", () => {
+      const container = mobilePinRef.current;
+      const track = mobileTrackRef.current;
+      if (!container || !track) return;
+
+      const getScrollDistance = () =>
+        Math.max(0, track.scrollWidth - container.clientWidth);
+
+      gsap.to(track, {
+        x: () => -getScrollDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: container,
+          pin: true,
+          start: "center center",
+          end: () => `+=${Math.max(getScrollDistance(), 300)}`,
+          scrub: 0.4,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+    });
+
+    return () => mm.revert();
   }, { scope: headingRef });
 
   return (
@@ -210,21 +238,26 @@ const ProjectsSection = () => {
         <p className="hidden md:block text-sm text-gray-500 mt-4 animate-bounce">
           ↓ Scroll to spin the wheel
         </p>
-        <p className="md:hidden text-sm text-gray-500 mt-3">
-          ← Swipe to explore projects →
-        </p>
+          <p className="md:hidden text-sm text-gray-500 mt-3 animate-bounce">
+            ↓ Scroll to slide projects
+          </p>
       </div>
 
-      {/* Mobile: clean horizontal snap carousel (no card collision or empty pin gap) */}
-        <div className="md:hidden flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pt-4 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              isActive={true}
-              className="!w-[78vw] !max-w-[300px] !h-[380px] shrink-0 snap-center"
-            />
-          ))}
+        {/* Mobile: pinned horizontal scroll-driven track (moves right-to-left on scroll) */}
+        <div ref={mobilePinRef} className="md:hidden overflow-hidden pt-4 pb-10">
+          <div
+            ref={mobileTrackRef}
+            className="flex gap-7 px-6 w-max will-change-transform"
+          >
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isActive={true}
+                className="!w-[78vw] !max-w-[300px] !h-[380px] shrink-0"
+              />
+            ))}
+          </div>
         </div>
 
         {/* Desktop: radial scroll wheel */}
