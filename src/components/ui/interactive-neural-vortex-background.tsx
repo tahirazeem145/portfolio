@@ -10,7 +10,7 @@ interface InteractiveNeuralVortexProps {
 const InteractiveNeuralVortex = ({
   position = "fixed",
   className,
-  opacity = 1
+  opacity = 0.95
 }: InteractiveNeuralVortexProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = useRef({ x: 0, y: 0, tX: 0, tY: 0 });
@@ -73,10 +73,10 @@ const InteractiveNeuralVortex = ({
         float t = .001 * u_time;
         vec3 color = vec3(0.);
         float noise = neuro_shape(uv, t, p);
-        noise = 1.55 * pow(noise, 2.7);
+        noise = 1.35 * pow(noise, 2.85);
         noise += pow(noise, 10.);
-        noise = max(.0, noise - .42);
-        noise *= (1. - 0.65 * length(vUv - .5));
+        noise = max(.0, noise - .46);
+        noise *= (1. - 0.82 * length(vUv - .5));
         color = vec3(0.03, 0.05, 0.16);
         color = mix(color, vec3(0.05, 0.55, 0.85), 0.32 + 0.16 * sin(2.0 * u_scroll_progress + 1.2));
         color += vec3(0.25, 0.12, 0.6) * sin(2.0 * u_scroll_progress + 1.5);
