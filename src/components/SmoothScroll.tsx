@@ -13,9 +13,9 @@ const SmoothScroll = () => {
 
     // Initialize Lenis with ultra-smooth lerp interpolation
     const lenis = new Lenis({
-      lerp: 0.09, // Buttery smooth linear interpolation glide
+      lerp: 0.065, // Butter-smooth linear interpolation glide
       smoothWheel: true,
-      wheelMultiplier: 1.0, // Natural 1:1 input glide response
+      wheelMultiplier: 0.9, // Weighted, silky scroll response
       touchMultiplier: 1.5,
       infinite: false,
       anchors: true, // Smoothly glide to anchor sections like #about, #projects
@@ -31,8 +31,8 @@ const SmoothScroll = () => {
     };
     gsap.ticker.add(updateLenis);
 
-    // Maintain intelligent lag smoothing so micro-frame dips are absorbed gracefully
-    gsap.ticker.lagSmoothing(500, 33);
+    // Disable GSAP lag smoothing so Lenis + ScrollTrigger stay frame-locked without jumps
+    gsap.ticker.lagSmoothing(0);
 
     // Sync Lenis resize whenever ScrollTrigger recalculates layout
     const handleRefresh = () => lenis.resize();
