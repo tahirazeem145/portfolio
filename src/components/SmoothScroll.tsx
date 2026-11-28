@@ -13,20 +13,25 @@ const SmoothScroll = () => {
 
     // Initialize Lenis globally with luxury inertia on both desktop wheel and mobile touch
     const lenis = new Lenis({
-      autoRaf: true,
+      autoRaf: false,
       duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       syncTouch: true,
-      syncTouchLerp: 0.075,
+      syncTouchLerp: 0.055,
+      touchInertiaExponent: 2.3,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.6,
       infinite: false,
       autoResize: true,
     });
 
-    // Synchronize Lenis scroll events with GSAP ScrollTrigger
+    // Synchronize Lenis scroll events with GSAP ScrollTrigger on the exact same RAF tick
     lenis.on("scroll", ScrollTrigger.update);
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
     // Route #section anchor clicks through lenis.scrollTo()
@@ -74,6 +79,7 @@ const SmoothScroll = () => {
       clearTimeout(timeoutId2);
       document.removeEventListener("click", handleAnchorClick);
       ScrollTrigger.removeEventListener("refresh", handleRefresh);
+      gsap.ticker.remove(updateLenis);
       lenis.destroy();
     };
   }, []);
