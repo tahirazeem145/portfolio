@@ -49,18 +49,7 @@ const AboutSection = () => {
         },
       }
     );
-    // Scroll-driven parallax: background glow & columns move at different speeds
-    gsap.to(".about-parallax-bg", {
-      y: -80,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.8,
-      },
-    });
-
+    // Scroll-driven parallax: columns move at different speeds
     gsap.fromTo(
       ".about-parallax-left",
       { y: 24 },
@@ -103,7 +92,6 @@ const AboutSection = () => {
 
   return (
     <section id="about" ref={sectionRef} className="py-14 md:py-24 md:min-h-screen flex items-center relative overflow-hidden">
-      <div className="about-parallax-bg absolute -top-20 right-10 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-6 w-full relative z-10 md:pl-20">
         <div ref={headingRef} className="mb-8 md:mb-16">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">

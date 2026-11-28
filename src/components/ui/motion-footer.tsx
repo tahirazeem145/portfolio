@@ -24,7 +24,7 @@ const STYLES = `
   
   /* Dynamic Variables mapped to portfolio theme */
   --foreground: #ffffff;
-  --background: #050505;
+  --background: #010101;
   --primary: #3b82f6;
   --secondary: #8b5cf6;
   --destructive: #ef4444;
@@ -327,7 +327,7 @@ export function CinematicFooter() {
         ref={wrapperRef}
         className="relative w-full z-30 bg-[#050505]"
       >
-        <footer id="contact" className="relative flex flex-col justify-between overflow-hidden bg-[#050505] text-white cinematic-footer-wrapper border-t border-white/5 pt-14 md:pt-24 pb-6 md:pb-8 md:min-h-[70vh]">
+        <footer id="contact" className="relative flex flex-col justify-between overflow-hidden bg-[#010101] text-white cinematic-footer-wrapper border-t border-white/5 pt-14 md:pt-24 pb-6 md:pb-8 md:min-h-[70vh]">
           
           {/* Ambient Light & Grid Background */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />

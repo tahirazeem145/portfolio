@@ -4,7 +4,7 @@
   --color-primary: #6366f1; /* Sleek Indigo */
   --color-primary-dark: #4f46e5;
   --color-accent: #06b6d4; /* Luminous Cyan/Sky */
-  --color-background: #08090d; /* Premium Pitch Slate */
+  --color-background: #010101; /* Obsidian Black */
   --color-surface: rgba(17, 24, 39, 0.4);
   --color-surface-hover: rgba(31, 41, 55, 0.6);
   --color-text-primary: #ffffff;
@@ -24,7 +24,7 @@
   --color-purple-700: #4338ca;
 
   /* shadcn semantic tokens — used by Badge, gallery cards, etc. */
-  --color-background: #08090d;
+  --color-background: #010101;
   --color-foreground: #ffffff;
   --color-card: rgba(15, 20, 35, 0.85);
   --color-card-foreground: #ffffff;
@@ -44,7 +44,7 @@
     overflow-x: clip;
     max-width: 100vw;
     width: 100%;
-    background-color: #08090d;
+    background-color: #010101;
     color: white;
   }
   html.lenis, html.lenis body {
