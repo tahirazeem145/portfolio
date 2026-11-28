@@ -1,17 +1,30 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SmoothScroll = () => {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Initialize Lenis globally with luxury inertia on both desktop wheel and mobile touch
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) {
+      return;
+    }
+
+    // Prevent duplicate Lenis instances under React Strict Mode
+    if (lenisRef.current) {
+      lenisRef.current.destroy();
+      lenisRef.current = null;
+    }
+
+    // Initialize Lenis globally with momentum inertia on desktop wheel & mobile touch
     const lenis = new Lenis({
       autoRaf: false,
       duration: 1.35,
@@ -25,6 +38,7 @@ const SmoothScroll = () => {
       infinite: false,
       autoResize: true,
     });
+    lenisRef.current = lenis;
 
     // Synchronize Lenis scroll events with GSAP ScrollTrigger on the exact same RAF tick
     lenis.on("scroll", ScrollTrigger.update);
@@ -74,15 +88,31 @@ const SmoothScroll = () => {
       lenis.resize();
     }, 3200);
 
-    return () => {
-      clearTimeout(timeoutId1);
-      clearTimeout(timeoutId2);
-      document.removeEventListener("click", handleAnchorClick);
-      ScrollTrigger.removeEventListener("refresh", handleRefresh);
-      gsap.ticker.remove(updateLenis);
-      lenis.destroy();
-    };
-  }, []);
+      const cleanup = () => {
+        clearTimeout(timeoutId1);
+        clearTimeout(timeoutId2);
+        document.removeEventListener("click", handleAnchorClick);
+        ScrollTrigger.removeEventListener("refresh", handleRefresh);
+        gsap.ticker.remove(updateLenis);
+        if (lenisRef.current) {
+          lenisRef.current.destroy();
+          lenisRef.current = null;
+        }
+      };
+
+      // Tear down Lenis immediately if user enables reduced motion
+      const handleMotionChange = (e: MediaQueryListEvent) => {
+        if (e.matches) {
+          cleanup();
+        }
+      };
+      motionQuery.addEventListener("change", handleMotionChange);
+
+      return () => {
+        motionQuery.removeEventListener("change", handleMotionChange);
+        cleanup();
+      };
+    }, []);
 
   return null;
 };
