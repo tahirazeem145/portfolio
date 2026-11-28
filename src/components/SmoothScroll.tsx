@@ -8,40 +8,50 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SmoothScroll = () => {
   useEffect(() => {
-    // Register ScrollTrigger if not already registered
     gsap.registerPlugin(ScrollTrigger);
 
-    // Initialize Lenis with ultra-smooth lerp interpolation
+    // Initialize Lenis globally with autoRaf and smooth easing defaults
     const lenis = new Lenis({
-      lerp: 0.065, // Butter-smooth linear interpolation glide
+      autoRaf: true,
+      lerp: 0.065,
       smoothWheel: true,
-      wheelMultiplier: 0.9, // Weighted, silky scroll response
+      wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
       infinite: false,
-      anchors: true, // Smoothly glide to anchor sections like #about, #projects
       autoResize: true,
     });
 
-    // Connect Lenis to ScrollTrigger
+    // Synchronize Lenis scroll events with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
-    // Sync with GSAP Ticker using a named reference to prevent memory leaks
-    const updateLenis = (time: number) => {
-      lenis.raf(time * 1000); // gsap.ticker gives seconds, lenis wants ms
-    };
-    gsap.ticker.add(updateLenis);
+    // Route #section anchor clicks through lenis.scrollTo()
+    const handleAnchorClick = (event: MouseEvent) => {
+      const target = (event.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
 
-    // Disable GSAP lag smoothing so Lenis + ScrollTrigger stay frame-locked without jumps
-    gsap.ticker.lagSmoothing(0);
+      const href = target.getAttribute("href");
+      if (!href) return;
+
+      event.preventDefault();
+      if (href === "#") {
+        lenis.scrollTo(0, { duration: 1.2 });
+        return;
+      }
+
+      const sectionEl = document.querySelector(href);
+      if (sectionEl) {
+        lenis.scrollTo(sectionEl as HTMLElement, { duration: 1.2 });
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
 
     // Sync Lenis resize whenever ScrollTrigger recalculates layout
     const handleRefresh = () => lenis.resize();
     ScrollTrigger.addEventListener("refresh", handleRefresh);
-
-    // Initial refresh
     ScrollTrigger.refresh();
 
-    // Delayed refresh to handle dynamic content & preloader settle (3s)
+    // Delayed refreshes to handle dynamic content & preloader settle
     const timeoutId1 = setTimeout(() => {
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
@@ -57,9 +67,9 @@ const SmoothScroll = () => {
     return () => {
       clearTimeout(timeoutId1);
       clearTimeout(timeoutId2);
+      document.removeEventListener("click", handleAnchorClick);
       ScrollTrigger.removeEventListener("refresh", handleRefresh);
       lenis.destroy();
-      gsap.ticker.remove(updateLenis);
     };
   }, []);
 

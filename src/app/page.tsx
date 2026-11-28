@@ -10,15 +10,12 @@ import ProjectsSection from "@/components/ProjectsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import { CinematicFooter } from "@/components/ui/motion-footer";
-import SmoothScroll from "@/components/SmoothScroll";
 
 import InteractiveNeuralVortex from "@/components/ui/interactive-neural-vortex-background";
 
 export default function Home() {
   return (
     <div className="relative w-full min-h-screen font-sans overflow-x-clip">
-      <SmoothScroll />
-      
       {/* Global Background */}
       <InteractiveNeuralVortex />
 
