@@ -221,7 +221,7 @@ MagneticButton.displayName = "MagneticButton";
 // -------------------------------------------------------------------------
 const MarqueeItem = () => (
   <div className="flex items-center space-x-12 px-6">
-    <span>Web Development</span> <span className="text-blue-500/60">✦</span>
+    <span>Software Engineering</span> <span className="text-blue-500/60">✦</span>
     <span>UI/UX Design</span> <span className="text-purple-500/60">✦</span>
     <span>Innovative Solutions</span> <span className="text-blue-500/60">✦</span>
     <span>Fast Learner</span> <span className="text-purple-500/60">✦</span>
@@ -327,7 +327,7 @@ export function CinematicFooter() {
         ref={wrapperRef}
         className="relative w-full z-30 bg-[#050505]"
       >
-        <footer className="relative flex flex-col justify-between overflow-hidden bg-[#050505] text-white cinematic-footer-wrapper border-t border-white/5 pt-24 pb-8 min-h-[70vh]">
+        <footer id="contact" className="relative flex flex-col justify-between overflow-hidden bg-[#050505] text-white cinematic-footer-wrapper border-t border-white/5 pt-24 pb-8 min-h-[70vh]">
           
           {/* Ambient Light & Grid Background */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />

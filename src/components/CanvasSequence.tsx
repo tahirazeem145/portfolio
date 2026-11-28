@@ -194,6 +194,9 @@ const CanvasSequence = () => {
         <h1 className="text-3xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter mix-blend-difference opacity-50 text-center px-4">
           TAHIR AZEEM
         </h1>
+        <p className="mt-2 text-sm sm:text-base md:text-lg font-semibold uppercase tracking-[0.35em] mix-blend-difference opacity-75 text-center px-4">
+          Software Engineer
+        </p>
         <p className="mt-4 text-lg sm:text-xl md:text-2xl font-light tracking-wide mix-blend-difference opacity-70 text-center">
           Scroll to explore
         </p>

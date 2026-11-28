@@ -16,58 +16,58 @@ if (typeof window !== "undefined") {
 const projects = [
   {
     id: 1,
-    title: "Mutify",
-    tagline: "Separate the Beat. Isolate the Soul.",
-    cat: "AI / Music",
+    title: "AquaGuard AI",
+    tagline: "Multimodal Aquaculture Early Warning & Disease Diagnostics.",
+    cat: "AI / Full-Stack",
     description:
-      "AI-powered music separation tool that splits any song into its individual vocals and instrumental tracks instantly.",
-    tech: ["ChatGPT", "Lovable", "API Integration"],
-    img: "/img/mutifyimg/1000058978.png",
-    link: "https://mutify.lovable.app/",
+      "Multimodal aquaculture early-warning and disease diagnostics platform powered by PyTorch, FastAPI, and React.",
+    tech: ["Python", "FastAPI", "PyTorch", "React"],
+    img: "/img/projects/aquaguard-ai.jpg",
+    link: "https://github.com/tahirazeem145/AquaGuard-AI",
   },
   {
     id: 2,
-    title: "HireMind AI",
-    tagline: "Your AI Career Coach. Always Ready.",
-    cat: "AI / Career",
+    title: "RouteWise",
+    tagline: "Intelligent Traffic-Aware Route Recommendation Platform.",
+    cat: "Backend / API",
     description:
-      "Smart career assistant that analyses your resume, conducts mock interviews, and generates a skill roadmap.",
-    tech: ["Lovable", "ChatGPT", "API Integration"],
-    img: "/img/hiremindimg/hiremindai thumb.png",
-    link: "https://hiremindai.lovable.app/",
+      "API-first routing and traffic advisory platform evaluating route alternatives with live congestion delays and community incident verification.",
+    tech: ["JavaScript", "TomTom API", "REST API"],
+    img: "/img/projects/routewise.jpg",
+    link: "https://github.com/tahirazeem145/Route-Wise",
   },
   {
     id: 3,
-    title: "Tomorrow's Code",
-    tagline: "The Pulse of AI Development.",
-    cat: "Newsletter",
+    title: "TripNest 2.0",
+    tagline: "Social Travel & Discovery Platform.",
+    cat: "Full-Stack",
     description:
-      "A newsletter exploring the intersection of AI and software engineering — from LLM trends to the Vibe Coding movement.",
-    tech: ["Substack", "Technical Writing", "AI Research"],
-    img: "/img/tommarow code img/1000059021.png",
-    link: "https://linkedin.com/in/tahirazeem-r",
+      "High-performance social travel platform built with React 18, Spring Boot 3.2, and Supabase PostgreSQL for discovering destinations and sharing journeys.",
+    tech: ["React", "TypeScript", "Spring Boot", "Supabase"],
+    img: "/img/projects/tripnest-2.jpg",
+    link: "https://github.com/tahirazeem145/TripNest-2.0",
   },
   {
     id: 4,
-    title: "Cinematic Portfolio",
-    tagline: "Where Code Meets Art.",
-    cat: "Dev",
+    title: "RAGNext",
+    tagline: "Version-Aware Document Intelligence Engine.",
+    cat: "AI / RAG",
     description:
-      "High-performance cinematic portfolio with GSAP-driven animations, glassmorphism, and a neural vortex background.",
-    tech: ["Next.js", "GSAP", "Tailwind CSS"],
-    img: "/img/portfolioimg/project thumb.png",
-    link: "#",
+      "Version-aware RAG engine tracking document revision lineages, detecting conflicting active versions, and grounding AI answers with verifiable citations.",
+    tech: ["React", "Node.js", "Express.js", "PostgreSQL"],
+    img: "/img/projects/ragnext.jpg",
+    link: "https://github.com/Sainathloganathan/RAGNext",
   },
   {
     id: 5,
-    title: "Pagani Scrolltelling",
-    tagline: "Interactive mechanical scrolltelling experience.",
-    cat: "Creative Dev",
+    title: "Pagani Zonda R",
+    tagline: "Cinematic scroll-driven interactive showcase.",
+    cat: "Frontend",
     description:
-      "A high-performance interactive web experience showcasing Pagani hypercars with cinematic scroll animations.",
-    tech: ["Antigravity", "ChatGPT", "Claude"],
-    img: "/img/pagani img/pagani thumb.png",
-    link: "http://pagani-azeem.vercel.app",
+      "Scroll-driven interactive showcase for three ultra-rare variants of the Pagani Zonda R, built with vanilla HTML, CSS, and JavaScript.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    img: "/img/projects/pagani-zonda-r.jpg",
+    link: "https://github.com/tahirazeem145/pagani-zonda-r",
   },
 ];
 
@@ -86,9 +86,8 @@ function ProjectCard({
         <img
           src={project.img}
           alt={project.title}
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
-            isActive ? "scale-110" : "scale-100 grayscale-[30%]"
-          }`}
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${isActive ? "scale-110" : "scale-100 grayscale-[30%]"
+            }`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
       </div>
@@ -108,9 +107,8 @@ function ProjectCard({
             target="_blank"
             rel="noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-indigo-500 text-white flex items-center justify-center transition-all duration-500 shadow-lg ${
-              isActive ? "opacity-100 rotate-0" : "opacity-0 -rotate-45"
-            }`}
+            className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-indigo-500 text-white flex items-center justify-center transition-all duration-500 shadow-lg ${isActive ? "opacity-100 rotate-0" : "opacity-0 -rotate-45"
+              }`}
             aria-label={`Open ${project.title}`}
           >
             <ExternalLink className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
@@ -119,26 +117,23 @@ function ProjectCard({
 
         {/* Bottom content — title, tagline, tech stack */}
         <div
-          className={`transition-transform duration-500 ${
-            isActive ? "translate-y-0" : "translate-y-2"
-          }`}
+          className={`transition-transform duration-500 ${isActive ? "translate-y-0" : "translate-y-2"
+            }`}
         >
           <h3 className="text-lg sm:text-2xl font-bold leading-tight text-white mb-1">
             {project.title}
           </h3>
           <p
-            className={`text-gray-400 text-[11px] sm:text-sm leading-relaxed transition-all duration-500 ${
-              isActive ? "opacity-100 max-h-24" : "opacity-0 max-h-0"
-            } overflow-hidden`}
+            className={`text-gray-400 text-[11px] sm:text-sm leading-relaxed transition-all duration-500 ${isActive ? "opacity-100 max-h-24" : "opacity-0 max-h-0"
+              } overflow-hidden`}
           >
             {project.tagline}
           </p>
 
           {/* Tech stack pills — only visible on hover */}
           <div
-            className={`flex flex-wrap gap-1 mt-2.5 transition-all duration-500 ${
-              isActive ? "opacity-100 max-h-20" : "opacity-0 max-h-0"
-            } overflow-hidden`}
+            className={`flex flex-wrap gap-1 mt-2.5 transition-all duration-500 ${isActive ? "opacity-100 max-h-20" : "opacity-0 max-h-0"
+              } overflow-hidden`}
           >
             {project.tech.map((t) => (
               <span
@@ -152,9 +147,8 @@ function ProjectCard({
 
           {/* Gradient underline */}
           <div
-            className={`h-0.5 bg-gradient-to-r from-indigo-500 to-cyan-400 mt-3 transition-all duration-500 ${
-              isActive ? "w-full opacity-100" : "w-0 opacity-0"
-            }`}
+            className={`h-0.5 bg-gradient-to-r from-indigo-500 to-cyan-400 mt-3 transition-all duration-500 ${isActive ? "w-full opacity-100" : "w-0 opacity-0"
+              }`}
           />
         </div>
       </div>

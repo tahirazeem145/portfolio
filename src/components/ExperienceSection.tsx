@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Briefcase, Bot, Rocket } from "lucide-react";
+import { Bot } from "lucide-react";
 
 const ExperienceSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -53,7 +53,7 @@ const ExperienceSection = () => {
       title: "Co-founder",
       company: "BOCT",
       slogan: "One Bot. Infinite Conversations.",
-      period: "2024 - Present",
+      period: "2025 - 2026",
       description: "Leading an AI-focused technology venture specializing in building and scaling intelligent automation systems. We bridge the gap between businesses and AI technology through custom bot solutions.",
       highlights: [
         "Architecting AI-powered communication frameworks.",
@@ -61,32 +61,6 @@ const ExperienceSection = () => {
         "Bridging advanced NLP applications with real-world business logic."
       ],
       icon: <Bot className="text-blue-400" size={32} />
-    },
-    {
-      title: "Author & Creator",
-      company: "Tomorrow's Code Newsletter",
-      slogan: "Decoding the Future of Tech.",
-      period: "May 2026 - Present",
-      description: "A weekly publication exploring AI trends, startup evolution, and the rapidly changing landscape of software development. Reaching a growing community of tech enthusiasts.",
-      highlights: [
-        "Analyzing the impact of AI on modern coding practices.",
-        "Synthesizing complex tech trends into actionable insights.",
-        "Building a community around 'Vibe Coding' and AI-first development."
-      ],
-      icon: <Rocket className="text-purple-400" size={32} />
-    },
-    {
-      title: "Technical Writer",
-      company: "Self-Published / LinkedIn",
-      slogan: "Insights from the Frontlines of Dev.",
-      period: "2026 - Present",
-      description: "Sharing deep dives into AI-powered development workflows and the future of engineering. Focusing on helping developers adapt to the new rule of coding.",
-      highlights: [
-        "Author of 'Adapt or Get Replaced: The New Rule of Coding in 2026'.",
-        "Documenting real-world AI implementation strategies.",
-        "Engaging with a professional network of 5K+ followers."
-      ],
-      icon: <Briefcase className="text-blue-500" size={32} />
     }
   ];
 

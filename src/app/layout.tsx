@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tahir Azeem | Full-Stack Web Developer Portfolio",
-  description: "Explore the portfolio of Tahir Azeem, a passionate web developer specializing in high-end, cinematic digital experiences and AI-integrated solutions.",
+  title: "Tahir Azeem | Software Engineer Portfolio",
+  description: "Explore the portfolio of Tahir Azeem, a Software Engineer specializing in scalable applications, cinematic digital experiences, and AI-integrated solutions.",
 };
 
 export default function RootLayout({

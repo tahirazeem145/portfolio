@@ -86,13 +86,13 @@ const AchievementsSection = () => {
             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
               <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 p-1 shrink-0 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
                 <div className="w-full h-full bg-black rounded-full flex items-center justify-center font-bold text-2xl text-blue-400">
-                  5K+
+                  10K+
                 </div>
               </div>
               <div className="text-center md:text-left">
                 <h3 className="text-3xl font-bold text-white mb-4">LinkedIn Community</h3>
                 <p className="text-lg text-gray-300 leading-relaxed font-light">
-                  Built a professional network of over 5,000 followers, sharing insights on AI, web development, and the "build in public" journey. Engaging with a global audience of developers and innovators.
+                  Built a professional network of over 10,000 followers, sharing insights on AI, software engineering, and the "build in public" journey. Engaging with a global audience of developers and innovators.
                 </p>
               </div>
             </div>

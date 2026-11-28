@@ -67,21 +67,17 @@ const SkillsSection = () => {
     });
   }, { scope: sectionRef });
 
-  const programming = ["Python", "Java", "C", "JavaScript", "TypeScript"];
+  const programming = ["Java", "HTML", "CSS", "JavaScript"];
   const aiTools = [
     { name: "ChatGPT", level: 95 },
+    { name: "Antigravity", level: 90 },
     { name: "Gemini", level: 75 },
     { name: "Claude", level: 75 },
-    { name: "Lovable AI", level: 70 },
-    { name: "Replit AI", level: 70 },
-    { name: "Google Flow", level: 65 },
   ];
-  const frameworks = ["Next.js", "React", "Tailwind CSS", "Framer Motion", "GSAP"];
+  const frameworks = ["React", "Node.js", "Express.js", "MongoDB"];
   const otherTools = [
     { name: "VS Code", level: 90 },
     { name: "GitHub", level: 85 },
-    { name: "Build in Public", level: 95 },
-    { name: "Technical Writing", level: 90 },
   ];
 
   return (
