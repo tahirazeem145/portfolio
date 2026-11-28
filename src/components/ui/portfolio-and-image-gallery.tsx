@@ -29,7 +29,7 @@ function useMergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
       });
     };
   }, // eslint-disable-next-line react-hooks/exhaustive-deps
-  refs);
+    refs);
 }
 
 /**
@@ -99,22 +99,22 @@ export const RadialScrollGallery = forwardRef<
     },
     ref
   ) => {
-    const pinRef  = useRef<HTMLDivElement>(null);
+    const pinRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const firstLiRef = useRef<HTMLLIElement>(null);
 
     const mergedRef = useMergeRefs(ref, pinRef);
 
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-    const [childSize, setChildSize]       = useState<{ w: number; h: number } | null>(null);
+    const [childSize, setChildSize] = useState<{ w: number; h: number } | null>(null);
     // isMounted gates the whole wheel so it never renders on the server.
-    const [isMounted, setIsMounted]       = useState(false);
-    const [visible, setVisible]           = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
+    const [visible, setVisible] = useState(false);
 
-    const currentRadius   = useResponsiveValue(baseRadius, mobileRadius);
-    const circleDiameter  = currentRadius * 2;
-    const maskPercent     = useResponsiveValue(30, 10); // Fade only bottom 10% on mobile, 30% on desktop
-    const currentScrub    = useResponsiveValue(0.5, 0.2); // Buttery smooth, responsive rotation synced with Lenis
+    const currentRadius = useResponsiveValue(baseRadius, mobileRadius);
+    const circleDiameter = currentRadius * 2;
+    const maskPercent = useResponsiveValue(30, 10); // Fade only bottom 10% on mobile, 30% on desktop
+    const currentScrub = useResponsiveValue(0.5, 0.2); // Buttery smooth, responsive rotation synced with Lenis
     const currentDuration = useResponsiveValue(scrollDuration, Math.round(scrollDuration * 0.55)); // Shorter pin distance on mobile
 
     const { visibleDecimal, hiddenDecimal } = useMemo(() => {
@@ -197,10 +197,9 @@ export const RadialScrollGallery = forwardRef<
               pin: true,
               start: startTrigger,
               end: `+=${currentDuration}`,
-              scrub: currentScrub,
+              scrub: true,
               invalidateOnRefresh: true,
-              fastScrollEnd: true,
-              preventOverlaps: true,
+              anticipatePin: 1,
               onUpdate: (self) => {
                 const count = childrenCount;
                 if (count === 0) return;
@@ -242,8 +241,8 @@ export const RadialScrollGallery = forwardRef<
     if (childrenCount === 0) return null;
 
     // Height calculation
-    const scaleFactor       = 1.25;
-    const calculatedBuffer  = childSize ? childSize.h * scaleFactor - childSize.h + 60 : 150;
+    const scaleFactor = 1.25;
+    const calculatedBuffer = childSize ? childSize.h * scaleFactor - childSize.h + 60 : 150;
     const visibleAreaHeight = childSize
       ? circleDiameter * visibleDecimal + childSize.h / 2 + calculatedBuffer
       : circleDiameter * visibleDecimal + 200;
@@ -272,28 +271,28 @@ export const RadialScrollGallery = forwardRef<
               className={[
                 'absolute left-1/2 -translate-x-1/2 will-change-transform m-0 p-0 list-none',
                 'transition-opacity duration-700 ease-out',
-                disabled    ? 'opacity-50 pointer-events-none grayscale' : '',
-                visible     ? 'opacity-100' : 'opacity-0',
+                disabled ? 'opacity-50 pointer-events-none grayscale' : '',
+                visible ? 'opacity-100' : 'opacity-0',
               ].join(' ')}
               dir={direction}
               style={{
-                width:  circleDiameter,
+                width: circleDiameter,
                 height: circleDiameter,
                 bottom: -(circleDiameter * hiddenDecimal),
               }}
             >
               {childrenNodes.map((child, index) => {
-                const angle         = (index / childrenCount) * 2 * Math.PI;
-                let   x             = currentRadius * Math.cos(angle);
-                const y             = currentRadius * Math.sin(angle);
+                const angle = (index / childrenCount) * 2 * Math.PI;
+                let x = currentRadius * Math.cos(angle);
+                const y = currentRadius * Math.sin(angle);
                 if (direction === 'rtl') x = -x;
 
                 // Place item on the circle — NO rotation on the <li> itself
                 // so cards always face upright. The wheel ring (ul) rotates;
                 // each card just translates to its position.
-                const isActive      = activeIndex === index;
-                const isHovered     = hoveredIndex === index;
-                const isAnyHovered  = hoveredIndex !== null;
+                const isActive = activeIndex === index;
+                const isHovered = hoveredIndex === index;
+                const isAnyHovered = hoveredIndex !== null;
 
                 return (
                   <li
@@ -301,7 +300,7 @@ export const RadialScrollGallery = forwardRef<
                     ref={index === 0 ? firstLiRef : null}
                     className="absolute top-1/2 left-1/2"
                     style={{
-                      zIndex:    isActive ? 100 : 10,
+                      zIndex: isActive ? 100 : 10,
                       // translate3d positions the card on the circle;
                       // no rotate here — cards stay upright.
                       transform: `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`,
@@ -317,8 +316,8 @@ export const RadialScrollGallery = forwardRef<
                       }}
                       onMouseEnter={() => !disabled && setHoveredIndex(index)}
                       onMouseLeave={() => !disabled && setHoveredIndex(null)}
-                      onFocus={()    => !disabled && setHoveredIndex(index)}
-                      onBlur={()     => !disabled && setHoveredIndex(null)}
+                      onFocus={() => !disabled && setHoveredIndex(index)}
+                      onBlur={() => !disabled && setHoveredIndex(null)}
                       style={{
                         // Scale and lift on hover via inline style (avoids Tailwind
                         // class conflicts with the transform chain).
@@ -328,7 +327,7 @@ export const RadialScrollGallery = forwardRef<
                         filter: isAnyHovered && !isHovered
                           ? 'blur(2px) grayscale(1)'
                           : 'none',
-                        opacity:   isAnyHovered && !isHovered ? 0.4 : 1,
+                        opacity: isAnyHovered && !isHovered ? 0.4 : 1,
                       }}
                       className={[
                         'block cursor-pointer outline-none text-left rounded-xl',

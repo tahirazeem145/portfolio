@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -164,15 +164,6 @@ const ProjectsSection = () => {
   const mobilePinRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
 
-  // Refresh ScrollTrigger after full page layout settles so positions are accurate
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }, 1000); // 1s delay gives ample time for the hero's CanvasSequence images to load and register their pin first
-    return () => clearTimeout(timer);
-  }, []);
-
   useGSAP(() => {
     if (!headingRef.current) return;
 
@@ -209,7 +200,7 @@ const ProjectsSection = () => {
           pin: true,
           start: "center center",
           end: () => `+=${Math.max(getScrollDistance(), 300)}`,
-          scrub: 0.4,
+          scrub: true,
           invalidateOnRefresh: true,
           anticipatePin: 1,
         },
@@ -238,49 +229,49 @@ const ProjectsSection = () => {
         <p className="hidden md:block text-sm text-gray-500 mt-4 animate-bounce">
           ↓ Scroll to spin the wheel
         </p>
-          <p className="md:hidden text-sm text-gray-500 mt-3 animate-bounce">
-            ↓ Scroll to slide projects
-          </p>
+        <p className="md:hidden text-sm text-gray-500 mt-3 animate-bounce">
+          ↓ Scroll to slide projects
+        </p>
       </div>
 
-        {/* Mobile: pinned horizontal scroll-driven track (moves right-to-left on scroll) */}
-        <div ref={mobilePinRef} className="md:hidden overflow-hidden pt-4 pb-10">
-          <div
-            ref={mobileTrackRef}
-            className="flex gap-7 px-6 w-max will-change-transform"
-          >
-            {projects.map((project) => (
+      {/* Mobile: pinned horizontal scroll-driven track (moves right-to-left on scroll) */}
+      <div ref={mobilePinRef} className="md:hidden overflow-hidden pt-4 pb-10">
+        <div
+          ref={mobileTrackRef}
+          className="flex gap-7 px-6 w-max will-change-transform"
+        >
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              isActive={true}
+              className="!w-[78vw] !max-w-[300px] !h-[380px] shrink-0"
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: radial scroll wheel */}
+      <div className="hidden md:block">
+        <RadialScrollGallery
+          className="!min-h-[80vh]"
+          baseRadius={480}
+          mobileRadius={220}
+          visiblePercentage={50}
+          scrollDuration={2200}
+          startTrigger="top top"
+        >
+          {(hoveredIndex) =>
+            projects.map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
-                isActive={true}
-                className="!w-[78vw] !max-w-[300px] !h-[380px] shrink-0"
+                isActive={hoveredIndex === index}
               />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop: radial scroll wheel */}
-        <div className="hidden md:block">
-          <RadialScrollGallery
-            className="!min-h-[80vh]"
-            baseRadius={480}
-            mobileRadius={220}
-            visiblePercentage={50}
-            scrollDuration={2200}
-            startTrigger="top top"
-          >
-            {(hoveredIndex) =>
-              projects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  isActive={hoveredIndex === index}
-                />
-              ))
-            }
-          </RadialScrollGallery>
-        </div>
+            ))
+          }
+        </RadialScrollGallery>
+      </div>
     </section>
   );
 };

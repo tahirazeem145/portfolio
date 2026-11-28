@@ -135,10 +135,8 @@ const CanvasSequence = () => {
           start: "top top",
           end: "+=350%", // 3.5 screens of scrolling for swift, fluid sequence
           pin: true,
-          scrub: 0.35, // Responsive scrub that actively interpolates playhead on every RAF tick
+          scrub: true, // Locked 1:1 to Lenis smooth scroll without secondary lag
           anticipatePin: 1,
-          fastScrollEnd: true,
-          preventOverlaps: true,
         },
       });
 
@@ -188,9 +186,9 @@ const CanvasSequence = () => {
 
   return (
     <div ref={containerRef} className="relative w-full h-screen">
-      <Preloader 
-        progress={(imagesLoaded / FRAME_COUNT) * 100} 
-        isLoaded={imagesLoaded === FRAME_COUNT} 
+      <Preloader
+        progress={(imagesLoaded / FRAME_COUNT) * 100}
+        isLoaded={imagesLoaded === FRAME_COUNT}
         duration={3}
       />
 

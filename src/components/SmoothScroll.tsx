@@ -24,16 +24,16 @@ const SmoothScroll = () => {
       lenisRef.current = null;
     }
 
-    // Initialize Lenis globally using virajrpm.netlify.app's lerp (0.08) + 1.5x wheel velocity physics
+    // Initialize Lenis globally with low sensitivity and ultra-smooth inertia
     const lenis = new Lenis({
       autoRaf: false,
-      lerp: 0.08,
+      lerp: 0.04,
       smoothWheel: true,
       syncTouch: true,
-      syncTouchLerp: 0.08,
-      touchInertiaExponent: 2.3,
-      wheelMultiplier: 1.5,
-      touchMultiplier: 1.6,
+      syncTouchLerp: 0.04,
+      touchInertiaExponent: 1.7,
+      wheelMultiplier: 0.5,
+      touchMultiplier: 0.75,
       infinite: false,
       autoResize: true,
     });
@@ -72,24 +72,16 @@ const SmoothScroll = () => {
     // Sync Lenis resize whenever ScrollTrigger recalculates layout
     const handleRefresh = () => lenis.resize();
     ScrollTrigger.addEventListener("refresh", handleRefresh);
-    ScrollTrigger.refresh();
 
-    // Delayed refreshes to handle dynamic content & preloader settle
-    const timeoutId1 = setTimeout(() => {
+    // Single initial refresh after first paint (avoid mid-scroll refresh pauses)
+    const rafId = requestAnimationFrame(() => {
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
       lenis.resize();
-    }, 1000);
-
-    const timeoutId2 = setTimeout(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-      lenis.resize();
-    }, 3200);
+    });
 
     const cleanup = () => {
-      clearTimeout(timeoutId1);
-      clearTimeout(timeoutId2);
+      cancelAnimationFrame(rafId);
       document.removeEventListener("click", handleAnchorClick);
       ScrollTrigger.removeEventListener("refresh", handleRefresh);
       gsap.ticker.remove(updateLenis);
