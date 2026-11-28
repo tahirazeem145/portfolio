@@ -23,7 +23,7 @@ const ScrollProgress = () => {
         trigger: document.documentElement,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.1,
+        scrub: true,
       },
     });
 
@@ -35,7 +35,7 @@ const ScrollProgress = () => {
         trigger: document.documentElement,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.1,
+        scrub: true,
       },
     });
   }, []);

@@ -60,7 +60,7 @@ const AboutSection = () => {
           trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: true,
         },
       }
     );
@@ -75,7 +75,7 @@ const AboutSection = () => {
           trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: true,
         },
       }
     );
@@ -105,21 +105,21 @@ const AboutSection = () => {
         <div ref={contentRef} className="grid md:grid-cols-2 gap-12 items-center">
           <div className="about-parallax-left">
             <div className="about-item glass shimmer-card p-8 md:p-12 rounded-3xl relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-light relative z-10">
-              Hey! I'm <span className="text-white font-semibold">Tahir Azeem</span>, an aspiring <span className="text-white font-semibold">Software Engineer</span> and <span className="text-blue-400 font-semibold">Co-founder of BOCT</span>. Currently pursuing my engineering degree at JJCET, Trichy. 
-              <br /><br />
-              I'm deeply committed to the <span className="text-purple-400 font-medium">"build in public"</span> philosophy, sharing my journey of creating real-world software applications that leverage the latest in AI technology. 
-              <br /><br />
-              <span className="text-white italic">I don't just follow tutorials — I innovate and solve real problems through code.</span>
-            </p>
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-light relative z-10">
+                Hey! I'm <span className="text-white font-semibold">Tahir Azeem</span>, an aspiring <span className="text-white font-semibold">Software Engineer</span> and <span className="text-blue-400 font-semibold">Co-founder of BOCT</span>. Currently pursuing my engineering degree at JJCET, Trichy.
+                <br /><br />
+                I'm deeply committed to the <span className="text-purple-400 font-medium">"build in public"</span> philosophy, sharing my journey of creating real-world software applications that leverage the latest in AI technology.
+                <br /><br />
+                <span className="text-white italic">I don't just follow tutorials — I innovate and solve real problems through code.</span>
+              </p>
             </div>
           </div>
 
           <div className="about-parallax-right grid grid-cols-1 sm:grid-cols-2 gap-4">
             {quickInfo.map((info, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="about-item glass shimmer-card p-6 rounded-2xl flex flex-col gap-3 glass-hover hover:-translate-y-1 transition-transform"
               >
                 <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">

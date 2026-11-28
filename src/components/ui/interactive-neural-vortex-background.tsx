@@ -124,7 +124,8 @@ const InteractiveNeuralVortex = ({
     const uScrollProgress = gl.getUniformLocation(program, "u_scroll_progress");
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
+      const isMobile = window.innerWidth < 768;
+      const dpr = isMobile ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.0);
       const width = position === "fixed" ? window.innerWidth : canvasEl.parentElement?.clientWidth || window.innerWidth;
       const height = position === "fixed" ? window.innerHeight : canvasEl.parentElement?.clientHeight || window.innerHeight;
 

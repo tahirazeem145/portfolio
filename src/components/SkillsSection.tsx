@@ -76,7 +76,7 @@ const SkillsSection = () => {
           trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: true,
         },
       }
     );
@@ -91,7 +91,7 @@ const SkillsSection = () => {
           trigger: sectionRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: true,
         },
       }
     );
