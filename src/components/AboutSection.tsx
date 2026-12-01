@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { GraduationCap, MapPin, Building, Briefcase, Calendar } from "lucide-react";
+import Link from "next/link";
+import { GraduationCap, MapPin, Building, Briefcase, Calendar, FileText } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -113,6 +114,15 @@ const AboutSection = () => {
                 <br /><br />
                 <span className="text-white italic">I don't just follow tutorials — I innovate and solve real problems through code.</span>
               </p>
+              <div className="mt-8 relative z-10">
+                <Link
+                  href="/resume"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold shadow-lg hover:shadow-purple-500/30 hover:scale-105 active:scale-95 transition-all"
+                >
+                  <FileText className="w-4 h-4" />
+                  View Resume
+                </Link>
+              </div>
             </div>
           </div>
 
