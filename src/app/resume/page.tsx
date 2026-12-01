@@ -3,8 +3,11 @@ import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Resume | Tahir Azeem R",
-  description: "Resume of Tahir Azeem R — Software Engineer | Full-Stack Developer.",
+  title: "Resume",
+  description: "Resume of Tahir Azeem R (tahirazeem) — Software Engineer | Full-Stack Developer.",
+  alternates: {
+    canonical: "/resume",
+  },
 };
 
 export default function ResumePage() {
