@@ -78,6 +78,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "wTq82baHRDElzcp7Dps6Xk5FFeSjp2Df5rb-C0iLo6I",
+  },
 };
 
 const jsonLd = {
